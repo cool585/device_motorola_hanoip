@@ -34,6 +34,8 @@ $Author: $
 #ifndef LOC_ENG_XTRA_H
 #define LOC_ENG_XTRA_H
 
+#include <hardware/gps.h>
+
 extern const GpsXtraInterface sLocEngXTRAInterface;
 
 // Module data
