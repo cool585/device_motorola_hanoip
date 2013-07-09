@@ -36,7 +36,8 @@ extern "C"
 #endif
 
 #include <hardware/gps.h>
-#include "loc_eng.h"
+
+struct loc_eng_data_s;
 
 /** Represents the standard ulp module interface. */
 typedef struct {
@@ -46,7 +47,7 @@ typedef struct {
     /**
      * Starts the libulp module. 0: success
      */
-    int   (*init)(loc_eng_data_s_type &loc_eng_data);
+    int   (*init)(struct loc_eng_data_s &loc_eng_data);
 
 }ulpInterface;
 
