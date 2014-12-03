@@ -41,6 +41,10 @@ PKG_CHECK_MODULES([DATA], [data])
 AC_SUBST([DATA_CFLAGS])
 AC_SUBST([DATA_LIBS])
 
+PKG_CHECK_MODULES([LOCPLA], [loc-pla])
+AC_SUBST([LOCPLA_CFLAGS])
+AC_SUBST([LOCPLA_LIBS])
+
 AC_ARG_WITH([libhardware_includes],
       AC_HELP_STRING([--with-libhardware-includes=@<:@dir@:>@],
          [Specify the location of the libhardware headers]),
