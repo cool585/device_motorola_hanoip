@@ -30,10 +30,6 @@
 #define __MSG_TASK__
 
 #include <LocThread.h>
-// TODO: remove this include in the next patch
-#include <pthread.h>
-
-namespace loc_core {
 
 struct LocMsg {
     inline LocMsg() {}
@@ -42,13 +38,14 @@ struct LocMsg {
     inline virtual void log() const {}
 };
 
-class MsgTask : public LocRunnable{
+class MsgTask : public LocRunnable {
     const void* mQ;
     LocThread* mThread;
     friend class LocThreadDelegate;
 protected:
     virtual ~MsgTask();
 public:
+    MsgTask(LocThread::tCreate tCreator, const char* threadName = NULL, bool joinable = true);
     MsgTask(const char* threadName = NULL, bool joinable = true);
     // this obj will be deleted once thread is deleted
     void destroy();
@@ -65,16 +62,6 @@ public:
     // The method to be run after thread loop (conditionally repeatedly)
     // calls run()
     inline virtual void postrun() {}
-
-    // TODO: remove the below in the next patch
-    typedef void* (*tStart)(void*);
-    typedef pthread_t (*tCreate)(const char* name, tStart start, void* arg);
-    typedef int (*tAssociate)();
-    MsgTask(tCreate tCreator, const char* threadName);
-    MsgTask(tAssociate tAssociator, const char* threadName);
-    void associate(tAssociate tAssociator) const;
 };
-
-} // namespace loc_core
 
 #endif //__MSG_TASK__
