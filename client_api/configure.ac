@@ -33,7 +33,6 @@ PKG_CHECK_MODULES([GPSUTILS], [gps-utils])
 AC_SUBST([GPSUTILS_CFLAGS])
 AC_SUBST([GPSUTILS_LIBS])
 
-
 AC_ARG_WITH([external_ap],
     AC_HELP_STRING([--with-external_ap=@<:@dir@:>@],
         [Using External Application Processor]),
@@ -42,12 +41,17 @@ AC_ARG_WITH([external_ap],
 
 if test "x$with_external_ap" != "xno"; then
     CPPFLAGS="${CPPFLAGS} -DFEATURE_EXTERNAL_AP"
+    PKG_CHECK_MODULES([LOCSOCKET], [loc-socket])
+    AC_SUBST([LOCSOCKET_CFLAGS])
+    AC_SUBST([LOCSOCKET_LIBS])
 else
     # Checks for libraries.
     PKG_CHECK_MODULES([LOCHALDAEMON], [location-hal-daemon])
     AC_SUBST([LOCHALDAEMON_CFLAGS])
     AC_SUBST([LOCHALDAEMON_LIBS])
 fi
+
+AM_CONDITIONAL(USE_EXTERNAL_AP, test "x${with_external_ap}" = "xyes")
 
 AC_ARG_WITH([glib],
       AC_HELP_STRING([--with-glib],
