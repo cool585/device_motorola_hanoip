@@ -7,7 +7,7 @@ android_app_import {
     owner: "motorola",
     apk: "product/priv-app/MotCamera4-hanoip/MotCamera4-hanoip.apk",
     preprocessed: true,
-    presigned: true,
+    certificate: "platform",
     dex_preopt: {
         enabled: false,
     },
