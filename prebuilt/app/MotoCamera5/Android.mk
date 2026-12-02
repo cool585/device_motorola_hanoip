@@ -13,6 +13,7 @@ LOCAL_OVERRIDES_PACKAGES := Camera2 Aperture
 
 my_intermediates := $(call local-intermediates-dir)
 LOCAL_PREBUILT_MODULE_FILE := $(my_intermediates)/$(LOCAL_MODULE).apk
+LOCAL_REPLACE_PREBUILT_APK_INSTALLED := $(LOCAL_PREBUILT_MODULE_FILE)
 
 MOTOCAMERA5_PARTS := $(sort $(wildcard $(LOCAL_PATH)/MotoCamera5.apk.part*))
 
