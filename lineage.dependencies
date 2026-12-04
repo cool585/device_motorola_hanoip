@@ -4,5 +4,11 @@
     "repository": "cool585/hardware_motorola",
     "target_path": "hardware/motorola",
     "branch": "lineage-24.0"
+  },
+  {
+    "remote": "github",
+    "repository": "cool585/android_packages_apps_Rhythm",
+    "target_path": "packages/apps/Rhythm",
+    "branch": "lineage-24.0"
   }
 ]

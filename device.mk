@@ -179,6 +179,9 @@ PRODUCT_PACKAGES_REMOVE += \
     Aperture \
     Camera2
 
+# Rhythm Music Player
+$(call inherit-product-if-exists, packages/apps/Rhythm/rhythm.mk)
+
 # Moto Camera Framework & Permissions
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/framework/com.motorola.frameworks.core.addon.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/com.motorola.frameworks.core.addon.jar \
