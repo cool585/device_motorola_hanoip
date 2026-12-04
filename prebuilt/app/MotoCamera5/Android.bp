@@ -1,0 +1,29 @@
+//
+// SPDX-FileCopyrightText: 2024-2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+genrule {
+    name: "MotoCamera5_apk",
+    srcs: ["MotoCamera5.apk.part*"],
+    out: ["MotoCamera5.apk"],
+    cmd: "cat $(in) > $(out)",
+}
+
+android_app_import {
+    name: "MotoCamera5",
+    apk: ":MotoCamera5_apk",
+    presigned: true,
+    preprocessed: true,
+    skip_preprocessed_apk_checks: true,
+    privileged: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    enforce_uses_libs: false,
+    overrides: [
+        "Camera2",
+        "Aperture",
+    ],
+}

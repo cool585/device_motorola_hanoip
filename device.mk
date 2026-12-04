@@ -181,12 +181,14 @@ PRODUCT_PACKAGES_REMOVE += \
 
 # Moto Camera Framework & Permissions
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/framework/com.motorola.frameworks.core.addon.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/com.motorola.frameworks.core.addon.jar \
     $(LOCAL_PATH)/prebuilt/framework/com.motorola.motosignature.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/com.motorola.motosignature.jar \
     $(LOCAL_PATH)/prebuilt/framework/moto-checkin.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/moto-checkin.jar \
     $(LOCAL_PATH)/prebuilt/framework/moto-core_services.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/moto-core_services.jar \
     $(LOCAL_PATH)/prebuilt/framework/moto-settings.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/moto-settings.jar \
     $(LOCAL_PATH)/prebuilt/framework/moto.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/moto.jar \
     $(LOCAL_PATH)/prebuilt/etc/permissions/com.motorola.camera5.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/com.motorola.camera5.xml \
+    $(LOCAL_PATH)/prebuilt/etc/permissions/com.motorola.frameworks.core.addon.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/com.motorola.frameworks.core.addon.xml \
     $(LOCAL_PATH)/prebuilt/etc/permissions/com.motorola.motosignature.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/com.motorola.motosignature.xml \
     $(LOCAL_PATH)/prebuilt/etc/permissions/moto-checkin.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/moto-checkin.xml \
     $(LOCAL_PATH)/prebuilt/etc/permissions/moto-core_services.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/moto-core_services.xml \
@@ -245,7 +247,8 @@ PRODUCT_PACKAGES += \
 
 # DRM
 PRODUCT_PACKAGES += \
-    android.hardware.drm-service.clearkey
+    android.hardware.drm-service.clearkey \
+    libcrypto_shim
 
 # Face unlock
 TARGET_FACE_UNLOCK_SUPPORTED := true
@@ -486,7 +489,6 @@ PRODUCT_PACKAGES += \
 
 # VNDK
 PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := strict
-PRODUCT_PRODUCT_VNDK_VERSION := current
 
 # Wifi
 PRODUCT_PACKAGES += \

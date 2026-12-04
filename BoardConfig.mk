@@ -21,13 +21,15 @@ DEVICE_PATH := device/motorola/hanoip
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-2a-dotprod
 TARGET_CPU_ABI := arm64-v8a
-TARGET_CPU_VARIANT := cortex-a55
+TARGET_CPU_VARIANT := generic
+TARGET_CPU_VARIANT_RUNTIME := cortex-a76
 
 TARGET_2ND_ARCH := arm
 TARGET_2ND_ARCH_VARIANT := armv8-2a
 TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
-TARGET_2ND_CPU_VARIANT := cortex-a55
+TARGET_2ND_CPU_VARIANT := generic
+TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a76
 
 # A/B
 AB_OTA_UPDATER := true
@@ -52,17 +54,16 @@ TARGET_NO_BOOTLOADER := true
 BOARD_BOOT_HEADER_VERSION := 3
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_CMDLINE := \
-    console=ttyMSM0,115200n8 \
     androidboot.hardware=qcom \
     androidboot.console=ttyMSM0 \
+    console=null \
     androidboot.memcg=1 \
-    lpm_levels.sleep_disabled=1 \
     service_locator.enable=1 \
-    swiotlb=1 \
+    swiotlb=2048 \
     androidboot.usbcontroller=a600000.dwc3 \
-    earlycon=msm_geni_serial,0x880000 \
     loop.max_part=7 \
-    printk.devkmsg=on \
+    cgroup.memory=nokmem,nosocket \
+    reboot=panic_warm \
     firmware_class.path=/vendor/firmware_mnt/image
 
 BOARD_KERNEL_IMAGE_NAME := Image.gz
@@ -75,6 +76,9 @@ TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/motorola/sm6150
 TARGET_KERNEL_CONFIG := \
     vendor/hanoip_defconfig
+TARGET_KERNEL_ADDITIONAL_FLAGS := \
+    LLVM=1 \
+    LLVM_IAS=1
 
 # Platform
 BOARD_USES_QCOM_HARDWARE := true
