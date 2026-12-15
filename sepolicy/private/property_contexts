@@ -4,3 +4,6 @@ ro.camera.res.fmq.       u:object_r:exported_default_prop:s0
 
 # Hardware
 ro.hardware.chipname               u:object_r:exported_default_prop:s0
+
+# Performance profile
+persist.sys.perf_profile           u:object_r:system_perf_profile_prop:s0

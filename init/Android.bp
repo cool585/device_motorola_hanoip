@@ -181,3 +181,10 @@ sh_binary {
     src: "init.qti.ims.sh",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "init.perf_profile.rc",
+    src: "init.perf_profile.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}

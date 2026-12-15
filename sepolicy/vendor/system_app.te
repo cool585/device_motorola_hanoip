@@ -14,3 +14,7 @@ binder_call(system_app, hal_wifi_supplicant_default)
 binder_call(system_app, hal_health_default)
 binder_call(system_app, wificond)
 binder_call(system_app, artd)
+
+# MotoParts FPS overlay reads measured_fps
+r_dir_file(system_app, vendor_sysfs_graphics)
+allow system_app sysfs_msm_subsys:dir search;
