@@ -135,6 +135,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.camera.privapp.list=org.lineageos.aperture,com.motorola.camera5,com.motorola.camera2 \
     vendor.camera.aux.packagelist=org.lineageos.aperture,com.motorola.camera5,com.motorola.camera2
 
+# Charger
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.charger.enable_suspend=true
+
 # Chipset
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.soc.manufacturer=QTI \
