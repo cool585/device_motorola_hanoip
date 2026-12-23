@@ -409,3 +409,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # zRAM
 PRODUCT_VENDOR_PROPERTIES += \
     ro.zram.mark_idle_delay_mins=60
+
+# Maintainer
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.lunaris.maintainer=DhineshCool
