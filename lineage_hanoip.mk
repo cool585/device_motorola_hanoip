@@ -53,6 +53,20 @@ TARGET_SCREEN_WIDTH := 1080
 TARGET_OPTIMIZED_DEXOPT := true
 USE_REALITY_ENGINE := true
 
+# GMS flags
+WITH_GMS := true
+WITH_GMS_COMMS_SUITE := false
+WITH_GMS_AICORE := false
+TARGET_USE_WALLPAPERS := false
+WITH_PIXEL_LAUNCHER := false
+
+# Inherit Pixel GMS
+$(call inherit-product-if-exists, vendor/pixel/gms/products/gms.mk)
+
+# Remove unwanted GMS packages to fit mot_dp_group
+PRODUCT_PACKAGES += \
+    RemovePackages
+
 PRODUCT_GMS_CLIENTID_BASE := android-motorola
 
 # Build info
