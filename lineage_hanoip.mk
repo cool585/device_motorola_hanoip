@@ -28,12 +28,10 @@ $(call inherit-product, device/motorola/hanoip/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# extras
-# gms
-# $(call inherit-product, vendor/gms/gms_mini.mk)
-#WITH_GMS := true
-# Blur
-# TARGET_ENABLE_BLUR := true
+# Mainline Bluetooth SELinux signer must match the app signing cert directory
+ifdef PRODUCT_DEFAULT_DEV_CERTIFICATE
+PRODUCT_MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES := $(dir $(PRODUCT_DEFAULT_DEV_CERTIFICATE))
+endif
 
 # Device identifier. This must come after all inclusions.
 PRODUCT_NAME := lineage_hanoip
